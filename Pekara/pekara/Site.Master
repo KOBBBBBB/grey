@@ -1,0 +1,27 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="pekara.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="sr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Pekara</title>
+    <link href="~/Content/Site.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <h1>Pekara</h1>
+        <div class="navbar">
+            <a runat="server" href="~/Default.aspx">Prikaz</a>
+            <a runat="server" href="~/Pretraga.aspx">Pretraga</a>
+            <a runat="server" href="~/Dodavanje.aspx">Dodavanje artikla</a>
+        </div>
+        <hr />
+        <div class="body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

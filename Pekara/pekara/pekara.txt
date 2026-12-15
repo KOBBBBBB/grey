@@ -1,8 +1,8 @@
 1001|Beli hleb|Hleb|Marko Petrović|Slike/beli-hleb.jpg
 1002|Integralni hleb|Hleb|Marko Petrović|Slike/integralni-hleb.jpg
-1003|Kifla sa sirom|Pecivo|Ana Jovanović|Slike/kifla.jpg
+1003|Kifla sa makom|Peciva|Ana Jovanović|Slike/kifla.jpg
 1004|Burek sa mesom|Pita|Ana Jovanović|Slike/burek.jpg
 1005|Sirnica|Pita|Nikola Ilić|Slike/sirnica.jpg
 1006|Čokoladna torta|Torta|Jelena Stanković|Slike/torta.jpg
-1007|Krofna|Kolač|Jelena Stanković|Slike/krofna.jpg
-1008|Pogačice|Pecivo|Nikola Ilić|Slike/pogacice.jpg
+1007|Krofna|Kolac|Jelena Stanković|Slike/krofna.jpg
+1008|Pogačice|Peciva|Nikola Ilić|Slike/pogacice.jpg

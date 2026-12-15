@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+.navbar a { margin-right: 20px; }
+.grid { border-collapse: collapse; }
+.grid th, .grid td { border: 1px solid black; padding: 6px; text-align: left; }
+.grid img { width: 100px; }
+.unos td { padding: 4px 10px; }
