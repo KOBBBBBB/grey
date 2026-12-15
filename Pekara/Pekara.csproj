@@ -51,14 +51,14 @@
     <Content Include="Pretraga.aspx" />
     <Content Include="Dodavanje.aspx" />
     <Content Include="App_Data\pekara.txt" />
-    <Content Include="Slike\beli-hleb.svg" />
-    <Content Include="Slike\integralni-hleb.svg" />
-    <Content Include="Slike\kifla.svg" />
-    <Content Include="Slike\burek.svg" />
-    <Content Include="Slike\sirnica.svg" />
-    <Content Include="Slike\torta.svg" />
-    <Content Include="Slike\krofna.svg" />
-    <Content Include="Slike\pogacice.svg" />
+    <Content Include="Slike\beli-hleb.jpg" />
+    <Content Include="Slike\integralni-hleb.jpg" />
+    <Content Include="Slike\kifla.jpg" />
+    <Content Include="Slike\burek.jpg" />
+    <Content Include="Slike\sirnica.jpg" />
+    <Content Include="Slike\torta.jpg" />
+    <Content Include="Slike\krofna.jpg" />
+    <Content Include="Slike\pogacice.jpg" />
   </ItemGroup>
   
   <PropertyGroup>
