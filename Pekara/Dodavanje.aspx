@@ -1,53 +1,23 @@
-<%@ Page Title="Dodavanje artikla" Language="C#" MasterPageFile="~/Site.master" AutoEventWireup="true" CodeBehind="Dodavanje.aspx.cs" Inherits="Dodavanje" %>
-
-<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <h2>Dodavanje novog artikla</h2>
-
-    <div class="form-box">
-        <div class="row">
-            <label for="<%= txtSifra.ClientID %>">Šifra proizvoda</label>
-            <asp:TextBox ID="txtSifra" runat="server" MaxLength="20" />
-            <asp:RequiredFieldValidator runat="server" ControlToValidate="txtSifra" Display="Dynamic"
-                CssClass="error" ErrorMessage="Šifra je obavezna." />
-            <asp:RegularExpressionValidator runat="server" ControlToValidate="txtSifra" Display="Dynamic"
-                CssClass="error" ValidationExpression="^[A-Za-z0-9\-]+$"
-                ErrorMessage="Dozvoljena su slova, cifre i crtica." />
-        </div>
-
-        <div class="row">
-            <label for="<%= txtNaziv.ClientID %>">Naziv artikla</label>
-            <asp:TextBox ID="txtNaziv" runat="server" MaxLength="60" />
-            <asp:RequiredFieldValidator runat="server" ControlToValidate="txtNaziv" Display="Dynamic"
-                CssClass="error" ErrorMessage="Naziv je obavezan." />
-        </div>
-
-        <div class="row">
-            <label for="<%= ddlVrsta.ClientID %>">Vrsta artikla</label>
-            <asp:DropDownList ID="ddlVrsta" runat="server">
-                <asp:ListItem Text="Hleb" />
-                <asp:ListItem Text="Pecivo" />
-                <asp:ListItem Text="Pita" />
-                <asp:ListItem Text="Torta" />
-                <asp:ListItem Text="Kolač" />
-                <asp:ListItem Text="Ostalo" />
-            </asp:DropDownList>
-        </div>
-
-        <div class="row">
-            <label for="<%= txtPekar.ClientID %>">Pekar</label>
-            <asp:TextBox ID="txtPekar" runat="server" MaxLength="60" />
-            <asp:RequiredFieldValidator runat="server" ControlToValidate="txtPekar" Display="Dynamic"
-                CssClass="error" ErrorMessage="Ime pekara je obavezno." />
-        </div>
-
-        <div class="row">
-            <label for="<%= fuSlika.ClientID %>">Slika (jpg, png, gif)</label>
-            <asp:FileUpload ID="fuSlika" runat="server" accept=".jpg,.jpeg,.png,.gif" />
-            <asp:RequiredFieldValidator runat="server" ControlToValidate="fuSlika" Display="Dynamic"
-                CssClass="error" ErrorMessage="Izaberite sliku." />
-        </div>
-
-        <asp:Button ID="btnDodaj" runat="server" Text="Dodaj artikal" CssClass="btn" OnClick="btnDodaj_Click" />
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Dodavanje.aspx.cs" Inherits="Dodavanje" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Pekara - Dodavanje artikla</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <h1>Pekara</h1>
+        <a href="Prikaz.aspx">Prikaz</a> | <a href="Pretraga.aspx">Pretraga</a> | <a href="Dodavanje.aspx">Dodavanje artikla</a>
+        <h2>Dodavanje novog artikla</h2>
+        Šifra proizvoda: <br /><asp:TextBox ID="txtSifra" runat="server" /><br />
+        Naziv artikla: <br /><asp:TextBox ID="txtNaziv" runat="server" /><br />
+        Vrsta artikla: <br /><asp:TextBox ID="txtVrsta" runat="server" /><br />
+        Pekar: <br /><asp:TextBox ID="txtPekar" runat="server" /><br />
+        Slika: <br /><asp:FileUpload ID="fuSlika" runat="server" /><br /><br />
+        <asp:Button ID="btnDodaj" runat="server" Text="Dodaj" OnClick="btnDodaj_Click" />
+        <br />
         <asp:Label ID="lblPoruka" runat="server" />
-    </div>
-</asp:Content>
+    </form>
+</body>
+</html>

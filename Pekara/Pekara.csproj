@@ -45,9 +45,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Default.aspx" />
-    <Content Include="Site.master" />
-    <Content Include="Site.css" />
     <Content Include="Web.config" />
     <Content Include="Prikaz.aspx" />
     <Content Include="Pretraga.aspx" />
@@ -63,7 +60,6 @@
     <Content Include="Slike\pogacice.svg" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Code\PekaraRepo.cs" />
     <Compile Include="Prikaz.aspx.cs">
       <DependentUpon>Prikaz.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
