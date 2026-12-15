@@ -12,19 +12,19 @@
         // 1. provera unosa
         if (sifra == "" || naziv == "" || pekar == "")
         {
-            Poruka("Popunite šifru, naziv i pekara.", false);
+            Poruka("Popunite šifru, naziv i pekara.");
             return;
         }
         if (!fuSlika.HasFile)
         {
-            Poruka("Izaberite sliku artikla.", false);
+            Poruka("Izaberite sliku artikla.");
             return;
         }
 
         string ekstenzija = Path.GetExtension(fuSlika.FileName).ToLower();
         if (ekstenzija != ".jpg" && ekstenzija != ".jpeg" && ekstenzija != ".png" && ekstenzija != ".gif")
         {
-            Poruka("Dozvoljeni formati slike su jpg, jpeg, png i gif.", false);
+            Poruka("Dozvoljeni formati slike su jpg, jpeg, png i gif.");
             return;
         }
 
@@ -35,7 +35,7 @@
             // 2. sifra mora biti jedinstvena
             if (SifraPostoji(fajl, sifra))
             {
-                Poruka("Artikal sa šifrom " + sifra + " već postoji.", false);
+                Poruka("Artikal sa šifrom " + sifra + " već postoji.");
                 return;
             }
 
@@ -51,7 +51,7 @@
                 pisac.WriteLine(sifra + "|" + naziv + "|" + vrsta + "|" + pekar + "|Slike/" + imeSlike);
             }
 
-            Poruka("Artikal \"" + Server.HtmlEncode(naziv) + "\" je uspešno dodat.", true);
+            Poruka("Artikal \"" + Server.HtmlEncode(naziv) + "\" je uspešno dodat.");
             txtSifra.Text = "";
             txtNaziv.Text = "";
             txtPekar.Text = "";
@@ -59,7 +59,7 @@
         }
         catch (Exception ex)
         {
-            Poruka("Greška pri upisu: " + Server.HtmlEncode(ex.Message), false);
+            Poruka("Greška pri upisu: " + Server.HtmlEncode(ex.Message));
         }
     }
 
@@ -88,10 +88,9 @@
         return tekst.Replace('|', '/').Replace('\r', ' ').Replace('\n', ' ').Trim();
     }
 
-    private void Poruka(string tekst, bool uspeh)
+    private void Poruka(string tekst)
     {
         lblPoruka.Text = tekst;
-        lblPoruka.CssClass = uspeh ? "ok" : "greska";
     }
 </script>
 <!DOCTYPE html>
@@ -99,21 +98,11 @@
 <head runat="server">
     <meta charset="utf-8" />
     <title>Pekara - Dodavanje artikla</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px 40px; background: #fdf6ec; }
-        .meni a { margin-right: 18px; font-weight: bold; color: #8a4b1f; text-decoration: none; }
-        .tabela { border-collapse: collapse; background: white; }
-        .tabela th { background: #c98a4b; color: white; }
-        .tabela th, .tabela td { border: 1px solid #ddd; padding: 8px; }
-        .tabela img { width: 90px; }
-        .greska { color: red; }
-        .ok { color: green; }
-    </style>
 </head>
 <body>
     <form id="form1" runat="server">
         <h1>Pekara</h1>
-        <div class="meni">
+        <div>
             <a href="Prikaz.aspx">Prikaz</a>
             <a href="Pretraga.aspx">Pretraga</a>
             <a href="Dodavanje.aspx">Dodavanje artikla</a>
