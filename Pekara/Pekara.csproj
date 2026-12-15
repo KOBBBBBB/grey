@@ -50,6 +50,15 @@
     <Content Include="Prikaz.aspx" />
     <Content Include="Pretraga.aspx" />
     <Content Include="Dodavanje.aspx" />
+    <None Include="Prikaz.aspx.cs">
+      <DependentUpon>Prikaz.aspx</DependentUpon>
+    </None>
+    <None Include="Pretraga.aspx.cs">
+      <DependentUpon>Pretraga.aspx</DependentUpon>
+    </None>
+    <None Include="Dodavanje.aspx.cs">
+      <DependentUpon>Dodavanje.aspx</DependentUpon>
+    </None>
     <Content Include="App_Data\pekara.txt" />
     <Content Include="Slike\beli-hleb.jpg" />
     <Content Include="Slike\integralni-hleb.jpg" />
