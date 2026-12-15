@@ -1,4 +1,33 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Pretraga.aspx.cs" Inherits="Pretraga" %>
+<%@ Page Language="C#" %>
+<%@ Import Namespace="System.IO" %>
+<%@ Import Namespace="System.Data" %>
+<script runat="server">
+    protected void btnPretrazi_Click(object sender, EventArgs e)
+    {
+        DataTable tabela = new DataTable();
+        tabela.Columns.Add("Sifra");
+        tabela.Columns.Add("Naziv");
+        tabela.Columns.Add("Vrsta");
+        tabela.Columns.Add("Pekar");
+        tabela.Columns.Add("Slika");
+
+        string trazi = txtPretraga.Text.Trim().ToLower();
+
+        StreamReader sr = new StreamReader(Server.MapPath("~/App_Data/pekara.txt"));
+        string linija;
+        while ((linija = sr.ReadLine()) != null)
+        {
+            string[] delovi = linija.Split('|');
+            // prikazi artikal ako trazeni tekst postoji bilo gde u redu
+            if (delovi.Length == 5 && linija.ToLower().Contains(trazi))
+                tabela.Rows.Add(delovi[0], delovi[1], delovi[2], delovi[3], delovi[4]);
+        }
+        sr.Close();
+
+        gvRezultati.DataSource = tabela;
+        gvRezultati.DataBind();
+    }
+</script>
 <!DOCTYPE html>
 <html>
 <head runat="server">

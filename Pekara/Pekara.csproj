@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
     <Content Include="Web.config" />
     <Content Include="Prikaz.aspx" />
     <Content Include="Pretraga.aspx" />
@@ -59,29 +60,7 @@
     <Content Include="Slike\krofna.svg" />
     <Content Include="Slike\pogacice.svg" />
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Prikaz.aspx.cs">
-      <DependentUpon>Prikaz.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Prikaz.aspx.designer.cs">
-      <DependentUpon>Prikaz.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Pretraga.aspx.cs">
-      <DependentUpon>Pretraga.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Pretraga.aspx.designer.cs">
-      <DependentUpon>Pretraga.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Dodavanje.aspx.cs">
-      <DependentUpon>Dodavanje.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Dodavanje.aspx.designer.cs">
-      <DependentUpon>Dodavanje.aspx</DependentUpon>
-    </Compile>
-  </ItemGroup>
+  
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">15.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
