@@ -1,16 +1,17 @@
-# Pun Kalendar: "Zašto Jaroslava ima pun kalendar" (33 s, 1080x1920, 30 fps)
+# Pun Kalendar: "Treneru, edukatore, zašto Jaroslava ima pun kalendar?" (37 s, 1080x1920, 30 fps)
 
 ## Opis objave
-Jaroslava ima pun kalendar. Ljubivoje i dalje odgovara na poruke u ponoć.
-Nije problem u tebi, nego u tome što svaki klijent mora da se juri.
+Treneru, edukatore: pun kalendar je cilj, dvadeset novih ljudi mesečno na tvojoj edukaciji.
+Jaroslava ima sistem u kom se ljudi sami prijavljuju. Ljubivoje i dalje juri klijente u ponoć.
 Pun Kalendar ti besplatno nameštava sistem prijava. Plaćaš tek kad vidiš rezultat. Radimo sa tri edukatora mesečno. Bez garancije rezultata.
 Napiši INFO u komentaru.
 (Priča je primer, likovi nisu pravi klijenti.)
 
 ## 3 naslova
 1. Zašto Jaroslava ima pun kalendar, a Ljubivoje nema?
-2. Ljubivoje u 23 časa opet piše: cena je u opisu
-3. Edukatore ne juri klijente, klijenti im se sami prijavljuju
+2. Treneru, edukatore: dvadeset novih ljudi mesečno na tvojoj edukaciji
+3. Nemoj juriti klijente. Neka se prijavljuju sami.
 
-## Reč o zvuku
-Glas je ElevenLabs "Vuk": preslušaj izgovor imena (Jaroslava, Ljubivoje) i naglaske pre objave.
+## Zvuk
+Bez muzike, samo tihi pop-up efekti. Muziku/trending zvuk dodaj u samoj aplikaciji pri objavi (tiho, ispod glasa).
+Preslušaj izgovor imena (Jaroslava, Ljubivoje) pre objave.

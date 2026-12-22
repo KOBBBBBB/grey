@@ -10,7 +10,7 @@ def toNew(x):
     for i in range(len(A) - 1):
         if x <= A[i + 1][0]: k = (x - A[i][0]) / (A[i + 1][0] - A[i][0]); return A[i][1] + k * (A[i + 1][1] - A[i][1])
     return x - A[-1][0] + A[-1][1]
-DUR = 33.4
+DUR = 37.7
 N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -81,16 +81,16 @@ def heartbeat():
     out = np.zeros(int(.8 * SR)); place(out, thud(55, .3, .8), 0); place(out, thud(50, .3, .6), .22); return out
 
 sfx = np.zeros(N)
-ends = [3.75, 5.75, 10.45, 12.5, 14.0, 16.95, 19.0, 22.85, 24.35, 26.6]
+ends = [5.3, 10.3, 14.95, 17.1, 18.5, 21.4, 23.4, 27.3, 28.8, 31.0]
 for e in ends: place(sfx, whoosh(.34), e - .2, .3)                       # 1. whoosh na prelazima
-for tp in [3.05, 8.75, 10.6, 10.8, 11.0, 12.55, 17.4, 17.75, 18.1, 22.93]:   # 2. pop kad iskoci oblacic ili slika
+for tp in [.15, 4.55, 6.25, 6.8, 13.45, 15.1, 15.3, 15.5, 17.15, 21.85, 22.2, 22.55, 27.4]:   # 2. pop kad iskoči oblačić ili slika
     place(sfx, pop(560 + 40 * (int(tp * 10) % 3)), tp, .3)
-for k, tp in enumerate([.45, .75, 1.05]): place(sfx, chime(1046 * (1.12246 ** k), .6), tp, .22)   # 3. cvrkut kad se polje puni
-for k in range(9): place(sfx, chime(880 * (1.0595 ** (k * 2)), .55), 19.75 + k * .36, .2)
-place(sfx, chime(1568, 1.1), 25.7, .32); place(sfx, chime(1318, 1.0), 29.95, .3)
-for k in range(3): place(sfx, hp(clang(2400, .35), 1500) * .6, 26.1 + k * .17, .22)                   # 4. novcic zvecne
-for k in range(4): place(sfx, tick(), 29.48 + k * .1, .3)                                           # 5. kucanje INFO
-
+for k, tp in enumerate([2.2, 2.55, 2.9]): place(sfx, chime(1046 * (1.12246 ** k), .6), tp, .22)   # 3. cvrkut kad se polje puni
+for k in range(8): place(sfx, chime(880 * (1.0595 ** (k * 2)), .55), 6.85 + k * .23, .18)
+for k in range(9): place(sfx, chime(880 * (1.0595 ** (k * 2)), .55), 24.1 + k * .3, .2)
+place(sfx, chime(1568, 1.1), 30.12, .32); place(sfx, chime(1318, 1.0), 34.1, .3)
+for k in range(3): place(sfx, hp(clang(2400, .35), 1500) * .6, 30.55 + k * .17, .22)                  # 4. novčić zveckne
+for k in range(4): place(sfx, tick(), 33.82 + k * .1, .3)                                          # 5. kucanje INFO
 # ---------------- music (procedural sea-shanty jig, D minor, 6/8) ----------------
 BPM = 132  # dotted-quarter = beat; eighth = 60/BPM/... use eighth duration
 E8 = 60 / BPM / 2 * 1.0  # eighth note seconds (6/8 feel)
@@ -179,7 +179,8 @@ playful(12.45, 19.0, DM, .45, glock_on=False, stabs=False)
 playful(19.0, 28.95, DMAJ, .6)
 playful(28.95, 32.6, DMAJ, .7)
 for m in (62, 66, 69, 74): place(music, pizz(m - 12, .8, .5), 32.6); place(music, glock(m + 12, 1.3, .2), 32.6)
-music = lp(music, 6000)
+music = np.zeros(N)  # bez muzike, samo efekti
+
 
 # ---------------- VO + mix ----------------
 vo, vsr = sf.read('audio/vo.wav')
