@@ -81,16 +81,16 @@ def heartbeat():
     out = np.zeros(int(.8 * SR)); place(out, thud(55, .3, .8), 0); place(out, thud(50, .3, .6), .22); return out
 
 sfx = np.zeros(N)
-ends = [5.3, 10.3, 14.95, 17.1, 18.5, 21.4, 23.4, 27.3, 28.8, 31.0]
+ends = [5.08, 8.04, 11.7, 13.88, 15.25, 18.05, 20.05, 23.98, 25.4]
 for e in ends: place(sfx, whoosh(.34), e - .2, .3)                       # 1. whoosh na prelazima
-for tp in [.15, 4.55, 6.25, 6.8, 13.45, 15.1, 15.3, 15.5, 17.15, 21.85, 22.2, 22.55, 27.4]:   # 2. pop kad iskoči oblačić ili slika
+for tp in [.2, 4.7, 5.18, 7.0, 10.44, 11.87, 12.07, 12.27, 14.0, 18.5, 18.85, 19.2, 24.06, 28.3, 30.6, 33.65, 34.0]:   # 2. pop
     place(sfx, pop(560 + 40 * (int(tp * 10) % 3)), tp, .3)
-for k, tp in enumerate([2.2, 2.55, 2.9]): place(sfx, chime(1046 * (1.12246 ** k), .6), tp, .22)   # 3. cvrkut kad se polje puni
-for k in range(8): place(sfx, chime(880 * (1.0595 ** (k * 2)), .55), 6.85 + k * .23, .18)
-for k in range(9): place(sfx, chime(880 * (1.0595 ** (k * 2)), .55), 24.1 + k * .3, .2)
-place(sfx, chime(1568, 1.1), 30.12, .32); place(sfx, chime(1318, 1.0), 34.1, .3)
-for k in range(3): place(sfx, hp(clang(2400, .35), 1500) * .6, 30.55 + k * .17, .22)                  # 4. novčić zveckne
-for k in range(4): place(sfx, tick(), 33.82 + k * .1, .3)                                          # 5. kucanje INFO
+for k, tp in enumerate([2.4, 2.8, 3.2]): place(sfx, chime(1046 * (1.12246 ** k), .6), tp, .22)   # 3. chime kad se polje puni
+for k in range(8): place(sfx, chime(880 * (1.0595 ** (k * 2)), .55), 5.55 + k * .19, .18)
+for k in range(9): place(sfx, chime(880 * (1.0595 ** (k * 2)), .55), 20.8 + k * .3, .2)
+place(sfx, chime(1568, 1.1), 26.9, .32); place(sfx, chime(1318, 1.0), 34.1, .3)
+for k in range(3): place(sfx, hp(clang(2400, .35), 1500) * .6, 27.15 + k * .17, .22)                  # 4. novčić
+for k in range(7): place(sfx, tick(), 28.27 + k * .1, .3)                                          # 5. kucanje reči
 # ---------------- music (procedural sea-shanty jig, D minor, 6/8) ----------------
 BPM = 132  # dotted-quarter = beat; eighth = 60/BPM/... use eighth duration
 E8 = 60 / BPM / 2 * 1.0  # eighth note seconds (6/8 feel)

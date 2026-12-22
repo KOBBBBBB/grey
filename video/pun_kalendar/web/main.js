@@ -25,18 +25,18 @@ const CHUNKS = (() => {
   return ch;
 })();
 // caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits and % stay)
-const capText = s => s.split(' ').map(w => /^INFO\W*$/.test(w) ? 'INFO' : w.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').trim()).filter(Boolean).join(' ');
+const capText = s => s.split(' ').map(w => /^(INFO|ANALIZA)\W*$/.test(w) ? w.replace(/\W/g, '') : w.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').trim()).filter(Boolean).join(' ');
 const CAP_Y = 1345;
 const STAGE_DY = 90;
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e);
   // oznaka: primer, nije pravi klijent
-  if (t > .15 && t < 33.2) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .85 * Math.min(1, (t - .15) / .3); ctx.font = '700 30px Poppins'; const tw = ctx.measureText('Primer, ne pravi klijent').width + 44; ctx.beginPath(); ctx.roundRect(540 - tw / 2, 236, tw, 52, 26); ctx.fillStyle = 'rgba(10,15,44,.72)'; ctx.fill(); text(ctx, 'Primer, ne pravi klijent', 540, 263, 30, '#fff', null, 0, 'Poppins', 700); ctx.restore(); }
+  if (t > .15 && t < 27.6) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .85 * Math.min(1, (t - .15) / .3); ctx.font = '700 30px Poppins'; const tw = ctx.measureText('Primer, ne pravi klijent').width + 44; ctx.beginPath(); ctx.roundRect(540 - tw / 2, 236, tw, 52, 26); ctx.fillStyle = 'rgba(10,15,44,.72)'; ctx.fill(); text(ctx, 'Primer, ne pravi klijent', 540, 263, 30, '#fff', null, 0, 'Poppins', 700); ctx.restore(); }
   if (!c) return;
   // reč izlazi odozdo nagore, glatko
   const k = clamp((t - c.s) / .18), e = easeOut(k); const sc = .9 + .1 * e;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = e; ctx.translate(540, CAP_Y + (1 - e) * 70); ctx.scale(sc, sc);
-  const str = capText(c.text), isInfo = /INFO/.test(str);
+  const str = capText(c.text), isInfo = /ANALIZA/.test(str);
   const fill = isInfo ? LIME : '#fff';
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
   text(ctx, str, 0, 0, 76, fill, '#111', 15, 'Poppins', 700);

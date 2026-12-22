@@ -13,8 +13,14 @@ const CLIENTS = [
   { build: 'petite', outfit: 'knit', cols: ['#7048e8', '#7048e8'], hair: 'longWavy', hairCol: 'auburn' },
 ];
 const C = (base, extra) => Object.assign({}, base, extra);
-const fig = (o) => castFig(ctxG, o);
-let ctxG = null;
+let ctxG = null, TT = 0;
+const fig = (o) => {   // blagi pokreti: ruke, glava, treptanje
+  const ph = (o.x || 0) * .013, a = o.arms;
+  if (a && o.idle !== false) { o = Object.assign({}, o);
+    const sw = k => Array.isArray(k) ? [k[0] + .035 * Math.sin(TT * 1.7 + ph), k[1] + .03 * Math.sin(TT * 2.1 + ph * 1.3)] : k;
+    o.arms = { L: sw(a.L), R: sw(a.R) }; o.headTilt = (o.headTilt || 0) + .02 * Math.sin(TT * 1.1 + ph);
+    const bl = ((TT * .33 + ph * .3) % 1) > .965 ? 1 : 0; if (bl && o.face && !(o.face.eyes === 'happy')) o.face = Object.assign({}, o.face, { blink: 1 }); }
+  return castFig(ctxG, o); };
 const STAND = { L: [.12, -.05], R: [.12, -.05] };
 const HANG = { L: [.3, -.12], R: [.3, -.12] };
 const walkLegs = (t, sp = 9, amp = .55) => ({ L: [Math.sin(t * sp) * amp + .05, -Math.max(0, Math.sin(t * sp + 1)) * .7], R: [-Math.sin(t * sp) * amp + .05, -Math.max(0, -Math.sin(t * sp + 1)) * .7] });
@@ -123,8 +129,8 @@ function spark(ctx, x, y, r, t, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.
   for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .35 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fillStyle = LIME; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
 
 // 0 - HOOK: pitanje u podeljenom kadru (0.0 - 3.75)
-SHOTS.push({ start: 0, end: 5.3, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; const z = 1 + lt * .02;
+SHOTS.push({ start: 0, end: 5.08, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; const z = 1 + lt * .02;
   ctx.fillStyle = '#EEF1FF'; ctx.fillRect(-100, -300, W + 200, H + 600);
   ctx.save(); zoomAt(ctx, z, 540, 760);
   // leva polovina: Jaroslava
@@ -132,40 +138,40 @@ SHOTS.push({ start: 0, end: 5.3, tr: 'whip', draw(ctx, lt, t) {
   ctx.fillStyle = '#E4E7F5'; ctx.fillRect(540, -100, 640, 1300);
   ctx.fillStyle = '#B7E04B'; ctx.fillRect(-100, 1120, 640, 900); ctx.fillStyle = '#BFC6E6'; ctx.fillRect(540, 1120, 640, 900);
   ctx.fillStyle = INK; ctx.fillRect(536, -100, 8, 1300 + 920);
-  const fillL = kf(lt, [[2.0, 0], [3.6, 12, easeOut]]);
+  const fillL = kf(lt, [[2.1, 0], [3.7, 12, easeOut]]);
   calBoard(ctx, 270, 300, 450, 340, fillL, { cols: 4, rows: 3, title: 'JAROSLAVA', faces: true });
-  calBoard(ctx, 810, 300, 450, 340, kf(lt, [[4.0, 0], [4.7, 1.2]]), { cols: 4, rows: 3, title: 'LJUBIVOJE', dust: true, ring: '#9aa3c7', faces: true });
+  calBoard(ctx, 810, 300, 450, 340, kf(lt, [[4.1, 0], [4.8, 1.2]]), { cols: 4, rows: 3, title: 'LJUBIVOJE', dust: true, ring: '#9aa3c7', faces: true });
   // figure
   const sw = Math.sin(t * 2.6);
   fig(C(JAR, { x: 270, y: 1150, s: 540, bob: BREATH(t), face: { eyes: 'happy', mouth: 'grin' }, arms: { L: [2.2, .3 + sw * .5], R: [.3, -.12] }, legs: STAND }));
   fig(C(LJU, { x: 810, y: 1150, s: 540, bob: BREATH(t * 1.3), face: { eyes: 'normal', look: [-.6, .3], mouth: 'frown', browUp: 1, browAng: .3 }, arms: { L: [.3, -.12], R: { ik: [.1, -.45], bend: -1 } }, legs: STAND, prop: phoneProp, headTilt: .06 }));
   sweatDrops(ctx, 880, 700, t, 1.0);
-  confetti(ctx, 3.5, lt, 14, 7);
+  confetti(ctx, 3.6, lt, 14, 7);
   ctx.restore();
   pill(ctx, 540, 243, 'ZA TRENERE I EDUKATORE', LIME, INK, 34, pt(lt, .1, .35), fadeIn(lt, .1, .1));
-  const qk = pt(lt, 4.5, .35); if (lt > 4.5) { ctx.save(); ctx.translate(540, 520); ctx.scale(qk * 1.1, qk * 1.1); text(ctx, '?', 0, 0, 330, LIME, INK, 22, 'Poppins', 700); ctx.restore(); }
+  const qk = pt(lt, 4.62, .3); if (lt > 4.62) { ctx.save(); ctx.translate(540, 520); ctx.scale(qk * 1.1, qk * 1.1); text(ctx, '?', 0, 0, 330, LIME, INK, 22, 'Poppins', 700); ctx.restore(); }
 } });
 
 // 1 - Šta je pun kalendar: cilj, 20 novih ljudi mesečno na tvojoj edukaciji (5.3 - 10.3)
-SHOTS.push({ start: 5.3, end: 10.3, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#EAFFB8', floor: '#B7E04B', fy: 1130 });
+SHOTS.push({ start: 5.08, end: 8.04, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#EAFFB8', floor: '#B7E04B', fy: 1130 });
   ctx.save(); zoomAt(ctx, 1 + lt * .015, 540, 700);
-  const n = kf(lt, [[1.5, 0], [3.3, 20]]);
-  calBoard(ctx, 540, 300, 860, 520, n, { cols: 5, rows: 4, title: 'TVOJA EDUKACIJA', faces: true });
+  const n = kf(lt, [[.45, 0], [2.0, 20]]);
+  calBoard(ctx, 540, 300, 860, 520, n, { cols: 5, rows: 4, title: 'NOVI KLIJENTI', faces: true });
   // brojač
-  const bk = pt(lt, 1.4, .35); if (lt > 1.4) { ctx.save(); ctx.translate(900, 170); ctx.rotate(.08); ctx.scale(bk, bk);
+  const bk = pt(lt, .4, .35); if (lt > .4) { ctx.save(); ctx.translate(900, 170); ctx.rotate(.08); ctx.scale(bk, bk);
     ctx.beginPath(); ctx.arc(0, 0, 92, 0, TAU); ctx.fillStyle = LIME; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
     text(ctx, String(Math.round(n)), 0, 6, 104, INK, null, 0, 'Poppins', 700); ctx.restore(); }
-  const ck = pt(lt, .9, .35); if (lt > .9) { ctx.save(); ctx.translate(200, 190); ctx.rotate(-.08); ctx.scale(ck, ck); pill(ctx, 0, 0, 'CILJ', BLUE, '#fff', 54, 1); ctx.restore(); }
-  const mk = pt(lt, .05, .4); drawCal(ctx, { x: 860, y: 1150, s: 330 * mk, rot: -.1, fill: 12, look: [-.5, -.3], mouth: 'grin', armL: 2.4, armR: 2.4, hop: Math.abs(Math.sin(t * 4)) * 14 * (lt > 1.4 ? 1 : 0) });
-  const gk = pt(lt, 3.5, .3); if (lt > 3.5) pill(ctx, 270, 930, 'MESEČNO', BLUE, '#fff', 44, gk, fadeIn(lt, 3.5, .1));
-  const nk = pt(lt, 4.0, .3); if (lt > 4.0) pill(ctx, 330, 1040, 'CILJ, NE GARANCIJA', '#fff', INK, 34, nk, fadeIn(lt, 4.0, .1));
+  const ck = pt(lt, .08, .35); if (lt > .08) { ctx.save(); ctx.translate(200, 190); ctx.rotate(-.08); ctx.scale(ck, ck); pill(ctx, 0, 0, 'CILJ', BLUE, '#fff', 54, 1); ctx.restore(); }
+  const mk = pt(lt, .05, .4); drawCal(ctx, { x: 860, y: 1150, s: 330 * mk, rot: -.1, fill: 12, look: [-.5, -.3], mouth: 'grin', armL: 2.4, armR: 2.4, hop: Math.abs(Math.sin(t * 4)) * 14 * (lt > .4 ? 1 : 0) });
+  const gk = pt(lt, 1.9, .3); if (lt > 1.9) pill(ctx, 270, 930, 'MESEČNO', BLUE, '#fff', 44, gk, fadeIn(lt, 1.9, .1));
+  const nk = pt(lt, 2.3, .3); if (lt > 2.3) pill(ctx, 330, 1040, 'CILJ, NE GARANCIJA', '#fff', INK, 34, nk, fadeIn(lt, 2.3, .1));
   ctx.restore();
 } });
 
 // 2 - Ljubivoje u 23h (5.75 - 10.45)
-SHOTS.push({ start: 10.3, end: 14.95, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#1b2150', wall2: NAVY, floor: '#141a40', fy: 1130 });
+SHOTS.push({ start: 8.04, end: 11.7, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#1b2150', wall2: NAVY, floor: '#141a40', fy: 1130 });
   ctx.save(); zoomAt(ctx, 1 + lt * .018 + (lt > 2.7 ? (lt - 2.7) * .03 : 0), 560, 720);
   // prozor + mesec + zvezde
   ctx.beginPath(); ctx.roundRect(50, 380, 250, 340, 18); ctx.fillStyle = '#0d1235'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = '#cfd6ff'; ctx.stroke();
@@ -173,24 +179,24 @@ SHOTS.push({ start: 10.3, end: 14.95, tr: 'whip', draw(ctx, lt, t) {
   [[100, 430], [260, 640], [110, 650], [270, 420]].forEach(([sx, sy], i) => { ctx.globalAlpha = .55 + .45 * Math.sin(t * 3 + i); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; });
   ctx.beginPath(); ctx.moveTo(175, 380); ctx.lineTo(175, 720); ctx.moveTo(50, 550); ctx.lineTo(300, 550); ctx.lineWidth = 8; ctx.strokeStyle = '#cfd6ff'; ctx.stroke();
   // sat
-  const min = lt < 1.0 ? '22:59' : '23:00'; const clk = pt(lt, .1, .3);
+  const min = lt < 1.15 ? '23:59' : '00:00'; const clk = pt(lt, .1, .3);
   ctx.save(); ctx.translate(850, 440); ctx.scale(clk, clk); ctx.beginPath(); ctx.roundRect(-160, -70, 320, 140, 26); ctx.fillStyle = '#05081d'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#cfd6ff'; ctx.stroke();
-  text(ctx, min, 0, 4, 100, lt < 1.0 ? '#7e8bd8' : LIME, null, 0, 'Poppins', 700); ctx.restore();
+  text(ctx, min, 0, 4, 100, lt < 1.15 ? '#7e8bd8' : LIME, null, 0, 'Poppins', 700); ctx.restore();
   // svetlo stone lampe
   const g = ctx.createRadialGradient(540, 850, 20, 540, 850, 600); g.addColorStop(0, 'rgba(255,230,150,.18)'); g.addColorStop(1, 'rgba(255,230,150,0)'); ctx.fillStyle = g; ctx.fillRect(0, 250, W, 1000);
   // Ljubivoje
   const typing = Math.sin(t * 17) * .05;
-  fig(C(LJU, { x: 540, y: 1160, s: 760, bob: BREATH(t) + .004, face: { eyes: lt > 1.2 ? 'half' : 'normal', mouth: 'flat', browUp: 0, browAng: -.2 }, headTilt: .05, arms: { L: HANG.L, R: { ik: [.1 + typing, -.42], bend: -1 } }, legs: STAND, prop: phoneProp }));
+  fig(C(LJU, { x: 540, y: 1160, s: 760, bob: BREATH(t) + .004, face: { eyes: lt > 1.4 ? 'half' : 'normal', mouth: 'flat', browUp: 0, browAng: -.2 }, headTilt: .05, arms: { L: HANG.L, R: { ik: [.1 + typing, -.42], bend: -1 } }, legs: STAND, prop: phoneProp }));
   sweatDrops(ctx, 660, 600, t, 1.2);
   // poruka
-  const bk = pt(lt, 3.15, .3); if (lt > 3.15) bubble(ctx, 800, 830, 'Cena je u opisu', { size: 42, fill: BLUE, col: '#fff', s: bk, tail: -160 });
+  const bk = pt(lt, 2.4, .3); if (lt > 2.4) bubble(ctx, 800, 830, 'Cena je u opisu', { size: 42, fill: BLUE, col: '#fff', s: bk, tail: -160 });
   // zzz
   ctx.restore();
 } });
 
 // 3 - ljudi pitaju, pa nestanu (10.45 - 12.5)
-SHOTS.push({ start: 14.95, end: 17.1, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#1b2150', wall2: NAVY, floor: '#141a40', fy: 1130 });
+SHOTS.push({ start: 11.7, end: 13.88, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#1b2150', wall2: NAVY, floor: '#141a40', fy: 1130 });
   ctx.save(); zoomAt(ctx, 1 + lt * .02, 540, 700);
   const lj = lt < 1.35 ? 'happy' : 'normal';
   fig(C(LJU, { x: 330, y: 1160, s: 700, bob: BREATH(t), face: { eyes: lt > 1.3 ? 'normal' : 'wide', mouth: lt > 1.3 ? 'frown' : 'o' }, arms: { L: HANG.L, R: { ik: [.1, -.42], bend: -1 } }, legs: STAND, prop: phoneProp, headTilt: lt > 1.3 ? .1 : 0 }));
@@ -203,8 +209,8 @@ SHOTS.push({ start: 14.95, end: 17.1, tr: 'whip', draw(ctx, lt, t) {
 } });
 
 // 4 - "Nije problem u tebi" (12.5 - 14.0)
-SHOTS.push({ start: 17.1, end: 18.5, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#EEF1FF', floor: '#C9D2FF', fy: 1130 });
+SHOTS.push({ start: 13.88, end: 15.25, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#EEF1FF', floor: '#C9D2FF', fy: 1130 });
   ctx.save(); zoomAt(ctx, 1.02 + lt * .04, 540, 760);
   fig(C(LJU, { x: 450, y: 1160, s: 760, bob: BREATH(t), face: { eyes: lt > .85 ? 'happy' : 'normal', look: [.3, -.5], mouth: lt > .85 ? 'smile' : 'frown', browUp: 1, browAng: .25 }, arms: { L: [.35, -.15], R: [.35, -.15] }, legs: STAND, headTilt: .05 }));
   // misao + precrtavanje
@@ -220,26 +226,24 @@ SHOTS.push({ start: 17.1, end: 18.5, tr: 'whip', draw(ctx, lt, t) {
   ctx.restore();
 } });
 
-// 5 - "Problem je što te svaki klijent mora da juri" (14.0 - 16.95)
-SHOTS.push({ start: 18.5, end: 21.4, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#EAF9FF', floor: '#C9D2FF', fy: 1130 });
-  // pokretna pozadina
-  const sc = lt * 520; ctx.fillStyle = '#d5deff';
-  for (let i = -2; i < 8; i++) { const x = ((i * 320 - sc * .4) % 2560 + 2560) % 2560 - 400; ctx.beginPath(); ctx.roundRect(x, 330 + (i % 3) * 60, 220, 420 + (i % 2) * 80, 16); ctx.fill(); }
-  ctx.fillStyle = '#fff'; for (let i = 0; i < 12; i++) { const x = ((i * 240 - sc) % 2880 + 2880) % 2880 - 400; ctx.fillRect(x, 1230, 120, 14); }
+// 5 - "Problem je što te svaki klijent mora da juri" (profil, pravi ciklus trčanja)
+SHOTS.push({ start: 15.25, end: 18.05, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#EAF9FF', floor: '#C9D2FF', fy: 1130 });
+  const V = 880, sc = lt * V; ctx.fillStyle = '#d5deff';
+  for (let i = -2; i < 10; i++) { const x = ((i * 330 - sc * .35) % 3300 + 3300) % 3300 - 450; ctx.beginPath(); ctx.roundRect(x, 330 + (i % 3) * 60, 220, 420 + (i % 2) * 80, 16); ctx.fill(); }
+  ctx.fillStyle = '#fff'; for (let i = 0; i < 14; i++) { const x = ((i * 240 - sc) % 3360 + 3360) % 3360 - 450; ctx.fillRect(x, 1236, 130, 14); }
   ctx.save(); zoomAt(ctx, 1.02, 540, 760);
-  const sp = 11;
-  fig(C(LJU, { x: 270, y: 1150, s: 700, bob: Math.abs(Math.sin(t * sp / 2)) * -.02, lean: .12, face: { eyes: 'wide', mouth: 'o', look: [.8, 0] }, arms: { L: [.3 - Math.sin(t * sp) * .6, -.3], R: { ik: [.18, -.42], bend: -1 } }, legs: walkLegs(t, sp, .6), prop: phoneProp }));
-  sweatDrops(ctx, 330, 560, t, 1);
-  CLIENTS.slice(0, 3).forEach((cl, i) => { const gap = 300 + i * 190 + lt * (50 + i * 20); const x = 270 + gap, y = 1148, bobc = Math.abs(Math.sin(t * sp / 2 + i)) * -.02;
-    fig(C(cl, { x, y, s: 520 - i * 30, bob: bobc, lean: .08, face: { eyes: 'normal', look: [.5, 0], mouth: 'flat' }, arms: walkArms(t + i, sp, .55), legs: walkLegs(t + i, sp, .6), flip: 1 }));
-    for (let d = 0; d < 3; d++) { ctx.beginPath(); ctx.moveTo(x - 150 - d * 40, 920 - d * 40); ctx.lineTo(x - 210 - d * 40 - (lt * 40 % 30), 920 - d * 40); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(34,28,34,.35)'; ctx.stroke(); } });
+  const cl = [{ hair: 'crop', hairCol: '#1b1b1b', cols: ['#e8590c', '#e8590c'] }, { hair: 'bob', hairCol: '#e6c068', cols: ['#d6336c', '#d6336c'] }, { hair: 'curls', hairCol: '#6b3a1e', cols: ['#2f9e6b', '#2f9e6b'], skin: '#d9b08c' }];
+  cl.forEach((c, i) => { const s2 = 470 - i * 30, gap = 360 + i * 175 + lt * (55 + i * 18);
+    runner(ctx, Object.assign({ x: 250 + gap, y: 1150, s: s2, t: t + i * .21, cad: 2.2 * 640 / s2, speed: .8, lean: .13, face: { mouth: 'flat' } }, c)); });
+  runner(ctx, { x: 250, y: 1150, s: 640, t, cad: 2.2, speed: .8, cols: ['#6b7280', '#6b7280'], hair: 'curls', hairCol: '#2a1c14', phone: true, face: { mouth: 'o', eyes: 'wide', brow: 1 } });
+  sweatDrops(ctx, 330, 600, t, 1);
   ctx.restore();
 } });
 
 // 6 - Jaroslava namešta sistem (16.95 - 19.0)
-SHOTS.push({ start: 21.4, end: 23.4, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#EAFFB8', floor: '#B7E04B', fy: 1130 });
+SHOTS.push({ start: 18.05, end: 20.05, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#EAFFB8', floor: '#B7E04B', fy: 1130 });
   ctx.save(); zoomAt(ctx, 1 + lt * .03, 540, 780);
   // lanac: osoba -> prijava -> kalendar
   const nodes = [[180, 340, 'osoba'], [540, 340, 'prijava'], [900, 340, 'kal']];
@@ -258,11 +262,11 @@ SHOTS.push({ start: 21.4, end: 23.4, tr: 'whip', draw(ctx, lt, t) {
 } });
 
 // 7 - ljudi popune prijavu, kalendar se puni (19.0 - 22.85)
-SHOTS.push({ start: 23.4, end: 27.3, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#EEF1FF', floor: '#C9D2FF', fy: 1130 });
+SHOTS.push({ start: 20.05, end: 23.98, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#EEF1FF', floor: '#C9D2FF', fy: 1130 });
   ctx.save(); zoomAt(ctx, 1 + lt * .02, 540, 760);
   const filled = kf(lt, [[.7, 0], [3.4, 20, ease]]);
-  calBoard(ctx, 470, 270, 780, 470, filled, { cols: 5, rows: 4, title: 'NOVI LJUDI', faces: true });
+  calBoard(ctx, 470, 270, 780, 470, filled, { cols: 5, rows: 4, title: 'NOVI KLIJENTI', faces: true });
   // tri klijenta idu ka tabli, prijave lete
   CLIENTS.slice(0, 3).forEach((cl, i) => { const x = 140 + i * 190, t0 = .15 + i * .22;
     const hold = kf(lt, [[t0, 0], [t0 + .4, 1]]), fly = inv(t0 + 1.0, t0 + 1.55, lt);
@@ -276,8 +280,8 @@ SHOTS.push({ start: 23.4, end: 27.3, tr: 'whip', draw(ctx, lt, t) {
 } });
 
 // 8 - Nameštanje je besplatno (22.85 - 24.35)
-SHOTS.push({ start: 27.3, end: 28.8, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; ctx.fillStyle = LIME; ctx.fillRect(-100, -300, W + 200, H + 600);
+SHOTS.push({ start: 23.98, end: 25.4, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; ctx.fillStyle = LIME; ctx.fillRect(-100, -300, W + 200, H + 600);
   ctx.save(); ctx.translate(540, 640); for (let i = 0; i < 14; i++) { ctx.rotate(TAU / 14); ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,0)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-120, -1400); ctx.lineTo(120, -1400); ctx.fill(); } ctx.restore();
   const k = pt(lt, .08, .45);
   ctx.save(); ctx.translate(540, 690); ctx.rotate(-.06); ctx.scale(k, k);
@@ -289,12 +293,12 @@ SHOTS.push({ start: 27.3, end: 28.8, tr: 'whip', draw(ctx, lt, t) {
 } });
 
 // 9 - Plaćaš tek kad vidiš rezultat (24.35 - 26.6)
-SHOTS.push({ start: 28.8, end: 31.0, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#EEF1FF', floor: '#C9D2FF', fy: 1130 });
+SHOTS.push({ start: 25.4, end: 27.65, tr: 'whip', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; room(ctx, { wall: '#EEF1FF', floor: '#C9D2FF', fy: 1130 });
   ctx.save(); zoomAt(ctx, 1 + lt * .02, 540, 760);
-  const open = inv(1.35, 1.65, lt);
+  const open = inv(1.4, 1.7, lt);
   calBoard(ctx, 250, 300, 420, 400, kf(lt, [[.1, 0], [1.3, 16, easeOut]]), { cols: 5, rows: 4, faces: true });
-  if (lt > 1.35) { const ck = pt(lt, 1.35, .4); ctx.save(); ctx.translate(250, 340); ctx.scale(ck, ck); ctx.beginPath(); ctx.arc(0, 0, 58, 0, TAU); ctx.fillStyle = LIME; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
+  if (lt > 1.4) { const ck = pt(lt, 1.4, .4); ctx.save(); ctx.translate(250, 340); ctx.scale(ck, ck); ctx.beginPath(); ctx.arc(0, 0, 58, 0, TAU); ctx.fillStyle = LIME; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-8, 30); ctx.lineTo(38, -26); ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore(); }
   // tegla sa novčićima i katanac
   ctx.save(); ctx.translate(830, 760); ctx.beginPath(); ctx.roundRect(-120, -70, 240, 330, 36); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
@@ -309,37 +313,54 @@ SHOTS.push({ start: 28.8, end: 31.0, tr: 'whip', draw(ctx, lt, t) {
   ctx.restore();
 } });
 
-// 10 - tri edukatora mesečno (26.6 - 28.95)
-SHOTS.push({ start: 31.0, end: 33.3, tr: 'whip', draw(ctx, lt, t) {
-  ctxG = ctx; room(ctx, { wall: '#EAFFB8', floor: '#B7E04B', fy: 1130 });
-  ctx.save(); zoomAt(ctx, 1 + lt * .018, 540, 760);
-  const ed = [C(JAR, {}), C(CLIENTS[2], { outfit: 'hoodie', cols: [BLUE, BLUE] }), C(CLIENTS[3], { outfit: 'tee', cols: [BLUE, BLUE], glasses: 'round', hair: 'bun' })];
-  const xs = [200, 540, 880];
-  ed.forEach((e, i) => { const t0 = .55 + i * .3, k = pt(lt, t0, .3);
-    fig(C(e, { x: xs[i], y: 1160, s: 560, bob: BREATH(t + i * 2), face: { eyes: 'happy', mouth: 'smile' }, arms: { L: lt > t0 ? [2.2, .3 + Math.sin(t * 7 + i) * .5] : HANG.L, R: HANG.R }, legs: STAND }));
-    if (lt > t0) { ctx.save(); ctx.translate(xs[i], 450); ctx.scale(k, k); ctx.beginPath(); ctx.arc(0, 0, 82, 0, TAU); ctx.fillStyle = BLUE; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); text(ctx, String(i + 1), 0, 6, 110, '#fff', null, 0, 'Poppins', 700); ctx.restore(); } });
-  const hk = pt(lt, .15, .35); ctx.save(); ctx.translate(540, 250); ctx.scale(hk, hk); pill(ctx, 0, 0, 'MESEČNO', '#fff', INK, 50, 1); ctx.restore();
-  ctx.restore();
+
+// ---------- zajednička pozadina za poziv na akciju ----------
+function ctaBG(ctx, t) {
+  ctx.fillStyle = BLUE; ctx.fillRect(-100, -300, W + 200, H + 600);
+  ctx.save(); ctx.translate(540, 640); for (let i = 0; i < 18; i++) { ctx.rotate(TAU / 18); ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,0)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-90, -1500); ctx.lineTo(90, -1500); ctx.fill(); } ctx.restore();
+  ctx.fillStyle = '#1f38c9'; ctx.fillRect(-100, 1130, W + 200, 900);
+}
+function commentBox(ctx, lt, t0, word) {   // polje za komentar u koje se "ukucava" ključna reč
+  const bk = pt(lt, t0 - .3, .35); ctx.save(); ctx.translate(540, 1415); ctx.scale(bk, bk);
+  ctx.beginPath(); ctx.roundRect(-400, -60, 800, 120, 60); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
+  const n = lt < t0 ? 0 : Math.min(word.length, Math.floor((lt - t0) / .1) + 1), typed = word.slice(0, n);
+  if (!n) text(ctx, 'Napiši komentar...', 0, 4, 44, '#9aa3c7', null, 0, 'Poppins', 700); else text(ctx, typed, -340, 4, 48, INK, null, 0, 'Poppins', 700, 'left');
+  if (n < word.length && Math.floor(lt * 2.5) % 2 === 0) { ctx.font = '700 48px Poppins'; ctx.fillStyle = INK; ctx.fillRect(-340 + ctx.measureText(typed).width + 4, -24, 4, 48); }
+  circle(ctx, 330, 0, 40); ctx.fillStyle = LIME; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(318, 14); ctx.lineTo(318, -14); ctx.lineTo(346, 0); ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
+}
+
+// 10 - Napiši ANALIZA u komentar: besplatna analiza (27.65 - 33.55)
+SHOTS.push({ start: 27.65, end: 33.55, tr: 'cut', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; ctaBG(ctx, t);
+  const ak = pt(lt, .55, .4); if (lt > .55) { const pul = 1 + Math.sin(t * 6) * .02; pill(ctx, 540, 300, 'ANALIZA', LIME, INK, 118, ak * pul, 1); }
+  // kartica analize
+  const ck = pt(lt, 2.95, .4);
+  if (lt > 2.95) { ctx.save(); ctx.translate(540, 770); ctx.scale(ck, ck);
+    ctx.beginPath(); ctx.roundRect(-400, -250, 800, 500, 40); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(-400, -250, 800, 500, 40); ctx.clip(); ctx.fillStyle = LIME; ctx.fillRect(-400, -250, 800, 100); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-400, -150); ctx.lineTo(400, -150); ctx.lineWidth = 7; ctx.stroke();
+    text(ctx, 'BESPLATNA ANALIZA', 0, -198, 54, INK, null, 0, 'Poppins', 700);
+    const hs = [190, 175, 150, 120, 85, 55];
+    hs.forEach((h, i) => { const g = easeOut(inv(.15 + i * .12, .55 + i * .12, lt - 2.95)), x = -300 + i * 120, lost = i >= 3;
+      ctx.beginPath(); ctx.roundRect(x - 36, 120 - h * g, 72, h * g, 10); ctx.fillStyle = lost ? '#ffd0d6' : LIME; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; if (lost) ctx.setLineDash([12, 9]); ctx.stroke(); ctx.setLineDash([]); });
+    // strelica prema dole: gubitak
+    const ar = easeOut(inv(.9, 1.4, lt - 2.95)); ctx.save(); ctx.translate(250, -40); ctx.scale(ar, ar); ctx.beginPath(); ctx.moveTo(-40, -60); ctx.lineTo(-40, 10); ctx.lineTo(-70, 10); ctx.lineTo(0, 80); ctx.lineTo(70, 10); ctx.lineTo(40, 10); ctx.lineTo(40, -60); ctx.closePath(); ctx.fillStyle = RED; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+    text(ctx, 'koliko klijenata mesečno gubiš', 0, 190, 38, INK, null, 0, 'Poppins', 700);
+    ctx.restore(); }
+  commentBox(ctx, lt, .6, 'ANALIZA');
 } });
 
-// 11 - Napiši INFO u komentaru (28.95 - 33.0)
-SHOTS.push({ start: 33.3, end: 37.3, tr: 'cut', draw(ctx, lt, t) {
-  ctxG = ctx; ctx.fillStyle = BLUE; ctx.fillRect(-100, -300, W + 200, H + 600);
-  ctx.save(); ctx.translate(540, 640); for (let i = 0; i < 18; i++) { ctx.rotate(TAU / 18); ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,0)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-90, -1500); ctx.lineTo(90, -1500); ctx.fill(); } ctx.restore();
-  ctx.fillStyle = '#1f38c9'; ctx.fillRect(0, 1130, W, 900);
-  const mk = pt(lt, .05, .4);
-  drawCal(ctx, { x: 540, y: 1100, s: 600 * mk, rot: -.1 + Math.sin(t * 3) * .02, fill: 12, look: [0, .6], mouth: 'grin', armL: 2.5 + Math.sin(t * 6) * .2, armR: 2.5 - Math.sin(t * 6) * .2, hop: Math.abs(Math.sin(lt * 4)) * 14 });
-  // komentar-polje
-  const bk = pt(lt, .3, .35); ctx.save(); ctx.translate(540, 1415); ctx.scale(bk, bk);
-  ctx.beginPath(); ctx.roundRect(-400, -60, 800, 120, 60); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
-  const typed = lt > .5 ? 'INFO'.slice(0, Math.floor((lt - .5) / .1)) : '';
-  if (typed.length < 4 || lt < 1.2) { text(ctx, typed || 'Napiši komentar...', typed ? -340 + (typed.length * 0) : 0, 4, 46, typed ? INK : '#9aa3c7', null, 0, 'Poppins', 700, typed ? 'left' : 'center'); }
-  else text(ctx, 'INFO', -340, 4, 46, INK, null, 0, 'Poppins', 700, 'left');
-  if (Math.floor(t * 2.5) % 2 === 0 && lt < 1.2) { ctx.fillStyle = INK; ctx.fillRect(-340 + (typed.length * 28) + 2, -22, 4, 44); }
-  circle(ctx, 330, 0, 40); ctx.fillStyle = LIME; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(318, 14); ctx.lineTo(318, -14); ctx.lineTo(346, 0); ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
-  // veliki INFO
-  const ik = pt(lt, 1.0, .45); if (lt > 1.0) { ctx.save(); ctx.translate(540, 300); ctx.rotate(-.04); const pul = 1 + Math.sin(t * 6) * .03; ctx.scale(ik * pul, ik * pul);
-    ctx.beginPath(); ctx.roundRect(-290, -130, 580, 260, 70); ctx.fillStyle = LIME; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); text(ctx, 'INFO', 0, 8, 190, INK, null, 0, 'Poppins', 700); ctx.restore(); }
-  pill(ctx, 540, 462, 'Bez garancije rezultata', '#fff', INK, 30, pt(lt, 1.3, .3), fadeIn(lt, 1.3, .1));
-  confetti(ctx, 1.0, lt, 22, 21);
+// 11 - Ostalo je još jedno mesto (33.55 - 37.6)
+SHOTS.push({ start: 33.55, end: 37.6, tr: 'cut', draw(ctx, lt, t) {
+  ctxG = ctx; TT = t; ctaBG(ctx, t);
+  const pul = 1 + Math.sin(t * 6) * .02; pill(ctx, 540, 300, 'ANALIZA', LIME, INK, 118, pul, 1);
+  const bk = pt(lt, .1, .45); ctx.save(); ctx.translate(540, 700); ctx.scale(bk, bk); ctx.rotate(-.04);
+  ctx.beginPath(); ctx.arc(0, 0, 200, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 168, 0, TAU); ctx.fillStyle = LIME; ctx.fill(); ctx.lineWidth = 7; ctx.stroke();
+  text(ctx, '1', 0, -18, 250, INK, null, 0, 'Poppins', 700); ctx.restore();
+  if (lt > .45) pill(ctx, 540, 970, 'SLOBODNO MESTO', '#fff', INK, 50, pt(lt, .45, .3), fadeIn(lt, .45, .1));
+  if (lt > 1.1) pill(ctx, 540, 1060, 'Bez garancije rezultata', '#fff', INK, 30, pt(lt, 1.1, .3), fadeIn(lt, 1.1, .1));
+  commentBox(ctx, lt, -9, 'ANALIZA');
+  const mk = pt(lt, .05, .4); drawCal(ctx, { x: 905, y: 1130, s: 250 * mk, rot: -.1, fill: 12, look: [.7, -.2], mouth: 'grin', armL: 2.5 + Math.sin(t * 7) * .2, armR: 1.4, hop: Math.abs(Math.sin(t * 4)) * 12 });
+  confetti(ctx, .1, lt, 20, 33);
 } });
